@@ -18,9 +18,7 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("sh /home/marc/linux-config/scripts/launch_
 
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + Q", hl.dsp.window.kill())
--- hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("hyprctl activewindow | grep pid | tr -d 'pid:' | xargs kill "))
 
--- hl.bind("SUPER + W", hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/change-wallpaper.lua ordered"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 -- hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("sh /home/marc/.config/hypr/scripts/launcher.sh"))
 hl.bind("SUPER + CTRL + P", hl.dsp.exec_cmd("sh /home/marc/.config/hypr/scripts/keybindings.sh"))
@@ -28,6 +26,7 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd("sh /home/marc/.config/ml4w/scripts/cliphis
 hl.bind("SUPER + CTRL + SHIFT + X", hl.dsp.exec_cmd("cliphist wipe"))
 
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots/"))
+hl.bind("CTRL + SUPER + PRINT", hl.dsp.exec_cmd("hyprshot -m active -o ~/Pictures/Screenshots/"))
 hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 hl.bind(
 	"SUPER + F",
@@ -120,7 +119,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -q s 10%-"), { r
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 2%+"), { repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+-- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
@@ -179,22 +178,3 @@ hl.gesture({
 })
 
 hl.bind("SUPER + CTRL + Z", hl.dsp.window.set_prop({ prop = "active_border_color", value = "rgb(FF0000)" }))
-
-hl.bind("SUPER + SHIFT + G", function()
-	local gapsInValueTable = hl.get_config("general.col.active_border")
-
-	hl.notification.create({ text = "Gaps: " .. gapsInValueTable["colors"][1], timeout = 2000 })
-	-- hl.notification.create({ text = "Gaps: " .. gapsInValueTable, timeout = 2000 })
-	-- for k, v in pairs(gapsInValueTable) do
-	-- 	hl.notification.create({ text = "Gaps: " .. k, timeout = 2000 })
-	-- end
-	-- if gapsInValueTable.top == 3 then
-	-- 	hl.config({
-	-- 		general = { gaps_in = 0 },
-	-- 	})
-	-- else
-	-- 	hl.config({
-	-- 		general = { gaps_in = 3 },
-	-- 	})
-	-- end
-end)

@@ -1,3 +1,5 @@
+startup-message-capture = false
+
 [font]
 size = 13
 

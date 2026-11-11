@@ -27,7 +27,7 @@ hl.on("config.reloaded", function()
 end)
 
 hl.on("screenshare.state", function(active, type, name)
-	hl.notification.create({ text = name .. " " .. type .. " ", timeout = 2000 })
+	-- hl.notification.create({ text = name .. " " .. type .. " ", timeout = 2000 })
 end)
 
 -- hl.on("monitor.layout_changed", function()
