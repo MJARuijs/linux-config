@@ -120,7 +120,7 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
 -- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"))
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"))
@@ -129,7 +129,7 @@ hl.bind("code:238", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s +10")
 hl.bind("code:237", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s 10-"))
 
 hl.bind("SUPER + W", hl.dsp.submap("wallpaper"))
-hl.define_submap("wallpaper", function()
+hl.define_submap("wallpaper", "reset", function()
 	hl.bind("W", function()
 		hl.dispatch(hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/change-wallpaper.lua ordered"))
 	end)
@@ -142,6 +142,14 @@ hl.define_submap("wallpaper", function()
 		hl.dispatch(hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/change-wallpaper.lua /home/marc/linux-config/wallpapers/minimal-blue-mountains.jpg"))
 	end)
 
+	hl.bind("P", function()
+		hl.dispatch(hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/change-wallpaper.lua /home/marc/linux-config/wallpapers/planks-in-field.jpg"))
+	end)
+
+	hl.bind("S", function()
+		hl.dispatch(hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/change-wallpaper.lua /home/marc/linux-config/wallpapers/sunset-corn.jpg"))
+	end)
+
 	hl.bind("T", function()
 		hl.dispatch(hl.dsp.exec_cmd("sh /home/marc/linux-config/scripts/toggle-wallpaper-timer.sh"))
 	end)
@@ -150,7 +158,7 @@ hl.define_submap("wallpaper", function()
 end)
 
 hl.bind("SUPER + C", hl.dsp.submap("configuration"))
-hl.define_submap("configuration", function()
+hl.define_submap("configuration", "reset", function()
 	hl.bind("h", function()
 		hl.dispatch(hl.dsp.exec_cmd('neovide ~/.config/hypr/hyprland.lua --fork -- --cmd "tcd /home/marc/.config/hypr"'))
 	end)
@@ -177,4 +185,4 @@ hl.gesture({
 	action = "workspace",
 })
 
-hl.bind("SUPER + CTRL + Z", hl.dsp.window.set_prop({ prop = "active_border_color", value = "rgb(FF0000)" }))
+hl.bind("SUPER + CTRL + Z", hl.dsp.exec_cmd("lua /home/marc/linux-config/scripts/write_hyprland_clients.lua"))

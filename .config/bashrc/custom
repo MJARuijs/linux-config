@@ -9,6 +9,7 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export OPENSEARCH_INITIAL_ADMIN_PASSWORD=Ha@ll#o123@
 source ~/linux-config/variables.sh
+source ~/.secrets.env
 
 alias c='clear;fastfetch'
 alias cl='clear;fastfetch;ls'
@@ -21,6 +22,9 @@ alias nv='. ~/linux-config/scripts/launch_neovide.sh'
 alias runfrontend='cd /home/marc/Documents/inOne/Development/heidi/;sh run-frontend.sh'
 alias runsupport='cd /home/marc/Documents/inOne/Development/heidi/;sh run-support.sh'
 alias runmri='cd /home/marc/Documents/inOne/Development/mri/;sh run-frontend.sh'
+alias opensearch='cd /home/marc/Documents/inOne/Development/opensearch/opensearch/;sh bin/opensearch'
 alias m='cd /home/marc/Documents/inOne/Development/mri/'
 alias h='cd /home/marc/Documents/inOne/Development/heidi/'
 
+alias mvn-dep-check="mvn dependency-check:check -DossIndexUsername=$MVN_OSS_USER -DossIndexPassword=$MVN_OSS_API_KEY -DnvdApiKey=$MVN_NVD_API_KEY"
+alias mvn-dep-check-feed="mvn dependency-check:check -DossIndexUsername=$MVN_OSS_USER -DossIndexPassword=$MVN_OSS_API_KEY -DnvdApiKey=$MVN_NVD_API_KEY -DnvdDatafeedUrl=https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/"

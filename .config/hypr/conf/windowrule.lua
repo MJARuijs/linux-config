@@ -54,3 +54,11 @@ hl.window_rule({
 	size = { 1100, 600 },
 	center = true,
 })
+hl.window_rule({
+	match = {
+		initial_class = "jetbrains-idea",
+		initial_title = "^win[0-9]*",
+	},
+	float = true,
+	no_focus = true,
+})
