@@ -25,6 +25,7 @@ alias runmri='cd /home/marc/Documents/inOne/Development/mri/;sh run-frontend.sh'
 alias opensearch='cd /home/marc/Documents/inOne/Development/opensearch/opensearch/;sh bin/opensearch'
 alias m='cd /home/marc/Documents/inOne/Development/mri/'
 alias h='cd /home/marc/Documents/inOne/Development/heidi/'
+alias jc='sh ~/linux-config/scripts/change_java.sh'
 
 alias mvn-dep-check="mvn dependency-check:check -DossIndexUsername=$MVN_OSS_USER -DossIndexPassword=$MVN_OSS_API_KEY -DnvdApiKey=$MVN_NVD_API_KEY"
 alias mvn-dep-check-feed="mvn dependency-check:check -DossIndexUsername=$MVN_OSS_USER -DossIndexPassword=$MVN_OSS_API_KEY -DnvdApiKey=$MVN_NVD_API_KEY -DnvdDatafeedUrl=https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/"
